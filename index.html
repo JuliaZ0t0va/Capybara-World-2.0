@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Capybara World 2.0</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+
+    background:
+    linear-gradient(
+    to bottom,
+    #AEEFFF,
+    #D7F5D1);
+
+    color:#3F5E5A;
+}
+
+.container{
+
+    max-width:1100px;
+
+    margin:50px auto;
+
+    background:white;
+
+    border-radius:35px;
+
+    padding:60px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+
+}
+
+.header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:70px;
+
+}
+
+.hero{
+
+    width:260px;
+
+    border-radius:30px;
+
+}
+
+h1{
+    color:#1F6F78;
+    font-size:56px;
+    margin-bottom:15px;
+}
+
+.subtitle{
+
+    font-size:22px;
+
+    line-height:1.5;
+
+    color:#4A6B68;
+
+}
+
+.facts-section{
+
+    margin-top:60px;
+
+}
+
+.facts-section h2{
+
+    text-align:center;
+
+    color:#1F6F78;
+
+    font-size:42px;
+
+    margin-bottom:40px;
+
+}
+
+.facts-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+
+}
+
+.fact-card{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+}
+
+.fact-card h3{
+
+    color:#1F6F78;
+
+    font-size:28px;
+
+    margin-top:0;
+
+}
+
+.fact-card p{
+
+    font-size:20px;
+
+    line-height:1.6;
+
+    color:#4A6B68;
+
+}
+.gallery-section{
+
+    margin-top:80px;
+
+}
+
+.gallery-section h2{
+
+    text-align:center;
+
+    color:#1F6F78;
+
+    font-size:42px;
+
+    margin-bottom:40px;
+
+}
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.gallery-card{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    text-align:center;
+
+}
+
+.gallery-image{
+
+    height:220px;
+
+    background:#DDF7F3;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+
+}
+
+.gallery-card h3{
+
+    color:#1F6F78;
+
+}
+
+.gallery-section{
+
+    margin-top:80px;
+
+}
+
+.gallery-section h2{
+
+    text-align:center;
+
+    color:#1F6F78;
+
+    font-size:42px;
+
+    margin-bottom:40px;
+
+}
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.gallery-card{
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    text-align:center;
+
+}
+
+.gallery-image{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+
+}
+
+.gallery-card h3{
+
+    color:#1F6F78;
+
+}
+
+.feed-section{
+
+    margin-top:80px;
+
+    background:#FFF6E5;
+
+    border-radius:35px;
+
+    padding:50px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+}
+
+.feed-section h2{
+
+    color:#1F6F78;
+
+    font-size:42px;
+
+}
+
+.feed-image{
+
+    width:500px;
+
+    max-width:100%;
+
+    border-radius:30px;
+
+    margin:30px 0;
+
+}
+
+#counter{
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    color:#1F6F78;
+
+    margin-bottom:25px;
+
+}
+
+.feed-button{
+
+    background:#1F6F78;
+
+    color:white;
+
+    border:none;
+
+    padding:20px 45px;
+
+    font-size:24px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+.feed-button:hover{
+
+    background:#2B8791;
+
+    transform:scale(1.05);
+
+}
+
+#message{
+
+    margin-top:30px;
+
+    font-size:28px;
+
+    color:#4A6B68;
+
+}
+
+.game-section{
+
+    margin-top:80px;
+
+    background:white;
+
+    border-radius:35px;
+
+    padding:50px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+}
+
+.game-section h2{
+
+    color:#1F6F78;
+
+    font-size:42px;
+
+}
+
+#score{
+
+    font-size:30px;
+
+    color:#1F6F78;
+
+    font-weight:bold;
+
+    margin-bottom:30px;
+
+}
+
+#game-area{
+
+    position:relative;
+
+    width:700px;
+
+    max-width:100%;
+
+    height:300px;
+
+    margin:auto;
+
+    background:#DDF7F3;
+
+    border-radius:30px;
+
+}
+
+
+#capybara{
+
+    position:absolute;
+
+    font-size:60px;
+
+    cursor:pointer;
+
+}
+
+#capybara img{
+
+    width:90px;
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <img src="images/hero.jpg" class="hero">
+
+        <div>
+
+            <h1>Capybara World</h1>
+
+            <div class="subtitle">
+
+                Самый уютный уголок интернета
+                для любителей капибар
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<section class="facts-section">
+
+    <h2>Интересные факты о капибарах</h2>
+
+    <div class="facts-grid">
+
+        <div class="fact-card">
+            <h3>Любят горячие ванны</h3>
+
+            <p>
+                В Японии капибарам устраивают настоящие спа-процедуры.
+            </p>
+
+        </div>
+
+        <div class="fact-card">
+
+            <h3>Лучшие друзья птиц</h3>
+
+            <p>
+                Птицы часто сидят у капибар на голове и спине.
+            </p>
+
+        </div>
+
+        <div class="fact-card">
+
+            <h3>Спят прямо в воде</h3>
+
+            <p>
+                Иногда над водой остаётся только нос.
+            </p>
+
+        </div>
+
+        <div class="fact-card">
+
+            <h3>Очень спокойные</h3>
+
+            <p>
+                Даже крокодилы часто не обращают на них внимания.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="gallery-section">
+
+    <h2>Капибары дружат со всеми</h2>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-card">
+            <img src="images/monkey.jpg" class="gallery-image">
+            <h3>С обезьянами</h3>
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/bird.jpg" class="gallery-image">
+            <h3>С птицами</h3>
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/turtle.jpg" class="gallery-image">
+            <h3>С черепахами</h3>
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/cat.jpg" class="gallery-image">
+            <h3>С кошками</h3>
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/chicken.jpg" class="gallery-image">
+            <h3>С курами и утками</h3>
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/crocodile.jpg" class="gallery-image">
+            <h3>И даже с крокодилами</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="feed-section">
+
+    <h2>Угости капибару</h2>
+
+    <img src="images/feed.jpg" class="feed-image">
+
+    <div id="counter">
+        Съедено арбузов: 0
+    </div>
+
+    <button onclick="feedCapybara()" class="feed-button">
+
+        Покормить 🍉
+
+    </button>
+
+    <div id="message">
+
+        Капибара ждёт угощения
+
+    </div>
+
+</section>
+
+<section class="game-section">
+
+    <h2>Поймай капибару!</h2>
+
+    <div id="score">
+
+        Очки: 0
+
+    </div>
+
+    <div id="game-area">
+
+        <div id="capybara" onclick="catchCapybara()">
+    
+        <img id="capybara-image" src="images/capy1.png">
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+let watermelons = 0;
+
+function feedCapybara(){
+
+    watermelons++;
+
+    document.getElementById("counter").innerHTML =
+        "Съедено арбузов: " + watermelons;
+
+    const phrases = [
+
+        "Капибара счастлива",
+
+        "Капибара наслаждается солнцем",
+
+        "Капибара отправилась купаться",
+
+        "Капибара решила вздремнуть",
+
+        "Капибара благодарит за угощение"
+
+    ];
+
+    let randomNumber =
+        Math.floor(Math.random()*phrases.length);
+
+    document.getElementById("message").innerHTML =
+        phrases[randomNumber];
+
+}
+
+let score = 0;
+
+const capyImages = [
+
+    "images/capy1.png",
+
+    "images/capy2.png",
+
+    "images/capy3.png",
+
+    "images/capy4.png",
+
+    "images/capy5.png",
+
+    "images/capy6.png",
+
+    "images/capy7.png",
+
+    "images/capy8.png",
+
+    "images/capy9.png"
+
+];
+
+function catchCapybara(){
+
+    score++;
+
+    document.getElementById("score").innerHTML =
+        "Очки: " + score;
+
+
+    let randomImage =
+        Math.floor(Math.random() * capyImages.length);
+
+    document.getElementById("capybara-image").src =
+        capyImages[randomImage];
+
+
+    moveCapybara();
+
+}
+
+function moveCapybara(){
+
+    let gameArea =
+        document.getElementById("game-area");
+
+    let maxX =
+        gameArea.clientWidth - 80;
+
+    let maxY =
+        gameArea.clientHeight - 80;
+
+    let randomX =
+        Math.floor(Math.random() * maxX);
+
+    let randomY =
+        Math.floor(Math.random() * maxY);
+
+    document.getElementById("capybara").style.left =
+        randomX + "px";
+
+    document.getElementById("capybara").style.top =
+        randomY + "px";
+
+}
+
+</script>
+</body>
+</html>
